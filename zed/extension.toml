@@ -1,6 +1,6 @@
 id = "dyn"
 name = "Dyn"
-version = "0.1.15"
+version = "0.1.16"
 schema_version = 1
 authors = ["Matthew Dray <mdray@duck.com>"]
 description = "Dyn language support"
