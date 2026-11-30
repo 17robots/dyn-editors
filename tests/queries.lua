@@ -8,11 +8,16 @@ for _, glob in ipairs({ 'helix/runtime/queries/dyn/*.scm', 'zed/languages/dyn/*.
 end
 local source = [[
 const Count: usize = 4
-enum Err { Missing(str), Timeout(i32) }
+enum Err { Missing([]const u8), Timeout(i32) }
 fn sample<T>(items: []T) usize!Err {
   backing: [Count * 2]u8
   if items.len == 0 { fail .Missing("empty") }
   return #sizeof(T) + #alignof(T)
+}
+export fn entry "dyn_probe_entry"(base: usize) u32 {
+  lanes: f32x4
+  #asm("nop")
+  return #volatile_load(u32, base)
 }
 ]]
 local parser = vim.treesitter.get_string_parser(source, 'dyn')
@@ -27,7 +32,10 @@ for _, file in ipairs({ 'helix/runtime/queries/dyn/highlights.scm', 'zed/languag
   assert(captured['usize'] == 'type.builtin', file .. ': primitive highlight')
   assert(captured['T'] == 'type', file .. ': type parameter highlight')
   assert(captured['Missing'] == 'constant', file .. ': enum shorthand highlight')
-  for _, name in ipairs({ '#sizeof', '#alignof' }) do
+  assert(captured['export'] == 'keyword', file .. ': export keyword highlight')
+  assert(captured['entry'] == 'function', file .. ': export fn name highlight')
+  assert(captured['f32x4'] == 'type.builtin', file .. ': vector type highlight')
+  for _, name in ipairs({ '#sizeof', '#alignof', '#asm', '#volatile_load' }) do
     assert(captured[name] == 'function.builtin', file .. ': ' .. name .. ' highlight')
   end
   print('PASS builtin captures: ' .. file)
