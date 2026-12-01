@@ -4,16 +4,16 @@ Editor support for Dyn, licensed under MIT.
 - Zed: use **Install Dev Extension** on the repository's `zed/` directory until a registry listing is available.
 - Helix/Neovim: use the configuration and queries in the source tree or release archives.
 - Sublime: install LSP using Package Control, add the repository URL from the README, then install Dyn.
-- Mason: add `github:17robots/dyn-editors@v0.1.18` to your registries and install `dyn`.
+- Mason: add `github:17robots/dyn-editors@v0.1.19` to your registries and install `dyn`.
 
-The compiler SDK is installed separately. This release pins Dyn **0.1.0-preview.54**
+The compiler SDK is installed separately. This release pins Dyn **0.1.0-preview.55**
 with verified checksums for Linux x64, macOS ARM64, and Windows x64. Mise and
 Mason install the complete SDK.
 
 The language and grammar are unchanged since preview 51 (tree-sitter-dyn
-3aad2e92), so highlighting and queries are the same as editors 0.1.17. Preview 54
-brings a faster compiler, `#asm` fixes and new targets; see the
-[Dyn changelog](https://github.com/17robots/dyn/blob/v0.1.0-preview.54/CHANGELOG.md).
+3aad2e92), so highlighting and queries are the same as editors 0.1.17. Preview 55
+brings faster compilation, lower memory use, generated-code speedups and unified docs; see the
+[Dyn changelog](https://github.com/17robots/dyn/blob/v0.1.0-preview.55/CHANGELOG.md).
 Restart `dyn lsp` after upgrading the SDK.
 
 See the README for installation steps and supported platforms. Marketplace listings
