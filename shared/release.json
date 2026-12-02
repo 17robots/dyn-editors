@@ -3,7 +3,7 @@
   "repository": "17robots/dyn",
   "grammar": {
     "repository": "https://github.com/17robots/tree-sitter-dyn.git",
-    "revision": "3aad2e92c1c35cc97c6c6f688bcd484c51230c02",
+    "revision": "bdaea702cbc21a4122e14ec24f93555d0448e7fc",
     "generator": "0.25.8"
   },
   "platforms": {

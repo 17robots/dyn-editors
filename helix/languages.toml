@@ -26,4 +26,4 @@ args = { program = "{0}", stopOnEntry = false }
 
 [[grammar]]
 name = "dyn"
-source = { git = "https://github.com/17robots/tree-sitter-dyn.git", rev = "3aad2e92c1c35cc97c6c6f688bcd484c51230c02" }
+source = { git = "https://github.com/17robots/tree-sitter-dyn.git", rev = "bdaea702cbc21a4122e14ec24f93555d0448e7fc" }
