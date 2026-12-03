@@ -11,7 +11,7 @@ kind = "Rust"
 version = "0.7.0"
 [grammars.dyn]
 repository = "https://github.com/17robots/tree-sitter-dyn.git"
-rev = "bdaea702cbc21a4122e14ec24f93555d0448e7fc"
+rev = "28fcc250abd94e5ae9bd4f3dcec957d565837813"
 [language_servers.dyn]
 name = "Dyn Language Server"
 languages = ["Dyn"]

@@ -39,7 +39,7 @@ args = ["lsp"]
 name = "dyn"
 scope = "source.dyn"
 file-types = ["dyn"]
-roots = ["dyn.project", ".git", ".jj"]
+roots = ["dyn.dcf", "dyn.project", ".git", ".jj"]
 comment-tokens = "//"
 block-comment-tokens = {{ start = "/*", end = "*/" }}
 indent = {{ tab-width = 4, unit = "    " }}

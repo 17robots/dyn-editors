@@ -5,6 +5,8 @@ file_extensions: [dyn]
 scope: source.dyn
 contexts:
   main:
+    - match: '\A#!.*$'
+      scope: comment.line.shebang.dyn
     - match: '//'
       scope: punctuation.definition.comment.dyn
       push:
@@ -17,11 +19,19 @@ contexts:
       push: string
     - match: '`[^`]*`'
       scope: string.quoted.raw.dyn
-    - match: "'([^'\\\\]|\\\\.)*'"
+    - match: "'([^'\\\\]|\\\\([nrt0\\\\\"']|x[0-9A-Fa-f]{2}|u\\{[0-9A-Fa-f]{1,6}\\}))*'"
       scope: string.quoted.single.dyn
+    - match: '\b(fn)\s+([A-Za-z_][A-Za-z0-9_]*)'
+      captures:
+        1: keyword.declaration.function.dyn
+        2: entity.name.function.dyn
+    - match: '\b(struct|union|enum|type)\s+([A-Za-z_][A-Za-z0-9_]*)'
+      captures:
+        1: keyword.declaration.type.dyn
+        2: entity.name.type.dyn
     - match: '\b(fn|pub|const|type|struct|union|enum|packed|distinct|nocopy|align|thread_local|export|extern|use|defer|errdefer|if|else|for|in|case|break|continue|return|try|catch|fail)\b'
       scope: keyword.control.dyn
-    - match: '#[A-Za-z_]\w*'
+    - match: '#[A-Za-z_][A-Za-z0-9_]*'
       scope: support.function.builtin.dyn
     - match: '\b(true|false|nil)\b'
       scope: constant.language.dyn
@@ -29,6 +39,14 @@ contexts:
       scope: storage.type.dyn
     - match: '\b(0[xX][0-9a-fA-F_]+|0[bB][01_]+|0[oO][0-7_]+|[0-9][0-9_]*(\.[0-9_]+)?([eE][+-]?[0-9_]+)?)\b'
       scope: constant.numeric.dyn
+    - match: '(?<![A-Za-z0-9_)\]])(\.[A-Za-z_][A-Za-z0-9_]*)\b'
+      captures:
+        1: constant.other.enum.dyn
+    - match: '\b([A-Za-z_][A-Za-z0-9_]*)(?=(?:<[^<>\n]+>)?\s*\()'
+      captures:
+        1: entity.name.function.call.dyn
+    - match: '(:=|=>|\.\.=|\.\.\.|\.\.|\.\*|<<=|>>=|<<|>>|==|!=|<=|>=|&&|\|\||[+\-*/%&|^]=|[+\-*/%&|^~!<>?=])'
+      scope: keyword.operator.dyn
   comment:
     - meta_scope: comment.block.dyn
     - match: '/\*'
@@ -37,7 +55,7 @@ contexts:
       pop: true
   string:
     - meta_scope: string.quoted.double.dyn
-    - match: '\\.'
+    - match: '\\([nrt0\\"'']|x[0-9A-Fa-f]{2}|u\{[0-9A-Fa-f]{1,6}\})'
       scope: constant.character.escape.dyn
     - match: '"'
       pop: true

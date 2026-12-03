@@ -7,7 +7,7 @@ args = ["lsp"]
 name = "dyn"
 scope = "source.dyn"
 file-types = ["dyn"]
-roots = ["dyn.project", ".git", ".jj"]
+roots = ["dyn.dcf", "dyn.project", ".git", ".jj"]
 comment-tokens = "//"
 block-comment-tokens = { start = "/*", end = "*/" }
 indent = { tab-width = 4, unit = "    " }
@@ -26,4 +26,4 @@ args = { program = "{0}", stopOnEntry = false }
 
 [[grammar]]
 name = "dyn"
-source = { git = "https://github.com/17robots/tree-sitter-dyn.git", rev = "bdaea702cbc21a4122e14ec24f93555d0448e7fc" }
+source = { git = "https://github.com/17robots/tree-sitter-dyn.git", rev = "28fcc250abd94e5ae9bd4f3dcec957d565837813" }
