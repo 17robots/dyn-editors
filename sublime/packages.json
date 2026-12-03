@@ -9,8 +9,8 @@
       "issues": "https://github.com/17robots/dyn-editors/issues",
       "releases": [
         {
-          "version": "0.1.20",
-          "date": "2026-12-02 00:00:00",
+          "version": "0.1.21",
+          "date": "2026-12-03 00:00:00",
           "sublime_text": ">=4132",
           "platforms": [
             "*"
@@ -18,7 +18,7 @@
           "python_versions": [
             "3.8"
           ],
-          "url": "https://github.com/17robots/dyn-editors/releases/download/v0.1.20/Dyn.sublime-package"
+          "url": "https://github.com/17robots/dyn-editors/releases/download/v0.1.21/Dyn.sublime-package"
         }
       ]
     }
