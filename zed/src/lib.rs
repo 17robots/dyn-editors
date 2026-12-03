@@ -9,10 +9,16 @@ impl zed::Extension for Dyn {
         id: &zed::LanguageServerId,
         worktree: &zed::Worktree,
     ) -> Result<zed::Command> {
-        let binary = LspSettings::for_worktree(id.as_ref(), worktree)?.binary;
+        let server_name = id.as_ref();
+        let (default_bin, missing_msg) = if server_name == "dcf" {
+            ("dcf", "DCF CLI not found. Install dcf on PATH or set lsp.dcf.binary.path.")
+        } else {
+            ("dyn", "Dyn SDK not found. Install Dyn, then add its bin directory to PATH or set lsp.dyn.binary.path.")
+        };
+        let binary = LspSettings::for_worktree(server_name, worktree)?.binary;
         let path = binary.as_ref().and_then(|b| b.path.clone())
-            .or_else(|| worktree.which("dyn"))
-            .ok_or_else(|| "Dyn SDK not found. Install Dyn, then add its bin directory to PATH or set lsp.dyn.binary.path.".to_string())?;
+            .or_else(|| worktree.which(default_bin))
+            .ok_or_else(|| missing_msg.to_string())?;
         Ok(zed::Command {
             command: path,
             args: binary

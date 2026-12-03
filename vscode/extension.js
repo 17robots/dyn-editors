@@ -15,7 +15,7 @@ async function restart() {
     const selector = folder
       ? [{ scheme: 'file', language: 'dyn', pattern: new vscode.RelativePattern(folder, '**/*.dyn') }]
       : [{ scheme: 'file', language: 'dyn' }];
-    const watcher = vscode.workspace.createFileSystemWatcher(new vscode.RelativePattern(folder?.uri || vscode.Uri.file(process.cwd()), '**/*.dyn'));
+    const watcher = vscode.workspace.createFileSystemWatcher(new vscode.RelativePattern(folder?.uri || vscode.Uri.file(process.cwd()), '**/*.{dyn,dcf}'));
     watchers.push(watcher);
     const client = new LanguageClient('dyn', 'Dyn', server, {
       documentSelector: selector, workspaceFolder: folder,

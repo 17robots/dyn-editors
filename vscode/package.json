@@ -2,7 +2,7 @@
   "name": "dyn",
   "displayName": "Dyn",
   "description": "Dyn language support using the Dyn SDK.",
-  "version": "0.1.22",
+  "version": "0.1.23",
   "publisher": "17robots",
   "license": "MIT",
   "engines": {
@@ -13,7 +13,8 @@
   ],
   "main": "./extension.js",
   "activationEvents": [
-    "onLanguage:dyn"
+    "onLanguage:dyn",
+    "onLanguage:dcf"
   ],
   "capabilities": {
     "untrustedWorkspaces": {
@@ -32,6 +33,17 @@
           ".dyn"
         ],
         "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "dcf",
+        "aliases": [
+          "DCF",
+          "dcf"
+        ],
+        "extensions": [
+          ".dcf"
+        ],
+        "configuration": "./dcf-language-configuration.json"
       }
     ],
     "grammars": [
@@ -39,6 +51,11 @@
         "language": "dyn",
         "scopeName": "source.dyn",
         "path": "./syntaxes/dyn.tmLanguage.json"
+      },
+      {
+        "language": "dcf",
+        "scopeName": "source.dcf",
+        "path": "./syntaxes/dcf.tmLanguage.json"
       }
     ],
     "commands": [

@@ -1,17 +1,23 @@
 id = "dyn"
 name = "Dyn"
-version = "0.1.22"
+version = "0.1.23"
 schema_version = 1
 authors = ["Matthew Dray <mdray@duck.com>"]
-description = "Dyn language support"
+description = "Dyn and DCF language support"
 repository = "https://github.com/17robots/dyn-editors"
-languages = ["languages/dyn"]
+languages = ["languages/dyn", "languages/dcf"]
 [lib]
 kind = "Rust"
 version = "0.7.0"
 [grammars.dyn]
 repository = "https://github.com/17robots/tree-sitter-dyn.git"
 rev = "b74da43443c719f13adc729d4f67524c4afc8117"
+[grammars.dcf]
+repository = "https://github.com/17robots/tree-sitter-dcf.git"
+rev = "9ba782798b17272b6bfc2d3fa2885d090d60a1e3"
 [language_servers.dyn]
 name = "Dyn Language Server"
 languages = ["Dyn"]
+[language_servers.dcf]
+name = "DCF Language Server"
+languages = ["DCF"]
