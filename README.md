@@ -30,6 +30,11 @@ use their opened workspace. You do not need to add a project manifest for LSP.
 | Neovim 0.11+ | Add `neovim/` to runtimepath and call `require('dyn').setup()` | `setup({cmd = {'/path/to/dyn', 'lsp'}})` |
 | Sublime Text 4 | Install **LSP** using Package Control; add the repository URL below and install **Dyn** | User `LSP-Dyn.sublime-settings`: `{"command": ["/path/to/dyn", "lsp"]}` |
 
+For highlighting ` ```dyn ` and ` ```dcf ` code blocks in web apps, docs sites,
+terminals, and note apps (**Shiki**, **Highlight.js**, **PrismJS**, **Chroma**,
+**Pygments**, **`bat`**, **`git-delta`**, **Obsidian**), see
+[grammars/README.md](grammars/README.md).
+
 VS Code provides TextMate highlighting plus LSP semantic tokens. Zed, Helix and
 Neovim use Tree-sitter. Sublime includes a syntax definition. Completion, hover,
 navigation, references, rename, formatting and diagnostics come from the same

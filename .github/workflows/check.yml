@@ -37,6 +37,7 @@ jobs:
               output.write(str(pathlib.Path(sdk) / "bin") + "\n")
       - run: dyn --version
       - run: python scripts/sync.py --check
+      - run: python tests/grammars.py
       - run: python tests/lsp.py
       - run: npm ci --ignore-scripts
         working-directory: vscode

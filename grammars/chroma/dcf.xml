@@ -1,0 +1,123 @@
+<lexer>
+  <config>
+    <name>DCF</name>
+    <alias>dcf</alias>
+    <filename>*.dcf</filename>
+    <mime_type>text/x-dcf</mime_type>
+  </config>
+  <rules>
+    <state name="root">
+      <rule pattern="\s+">
+        <token type="TextWhitespace"/>
+      </rule>
+      <rule pattern="//@schema\b.*$">
+        <token type="CommentPreproc"/>
+      </rule>
+      <rule pattern="///.*$">
+        <token type="CommentSpecial"/>
+      </rule>
+      <rule pattern="//.*$">
+        <token type="CommentSingle"/>
+      </rule>
+      <rule pattern="^\s*(type)(\s+)([A-Za-z_][A-Za-z0-9_]*)(\s*)(=)">
+        <bygroups>
+          <token type="KeywordDeclaration"/>
+          <token type="TextWhitespace"/>
+          <token type="NameClass"/>
+          <token type="TextWhitespace"/>
+          <token type="Operator"/>
+        </bygroups>
+      </rule>
+      <rule pattern="&quot;&quot;&quot;">
+        <token type="LiteralStringDoc"/>
+        <push state="triple_string"/>
+      </rule>
+      <rule pattern="&quot;">
+        <token type="LiteralStringDouble"/>
+        <push state="string"/>
+      </rule>
+      <rule pattern="`[^`]*`">
+        <token type="LiteralStringOther"/>
+      </rule>
+      <rule pattern="\b(true|false)\b">
+        <token type="KeywordConstant"/>
+      </rule>
+      <rule pattern="\b(?:0|[1-9](?:_?[0-9])*)(?:ns|us|ms|s|m|h|d|KiB|MiB|GiB|TiB|KB|MB|GB|TB|B)\b">
+        <token type="LiteralNumber"/>
+      </rule>
+      <rule pattern="-?0x[0-9A-Fa-f](?:_?[0-9A-Fa-f])*\b">
+        <token type="LiteralNumberHex"/>
+      </rule>
+      <rule pattern="-?0o[0-7](?:_?[0-7])*\b">
+        <token type="LiteralNumberOct"/>
+      </rule>
+      <rule pattern="-?0b[01](?:_?[01])*\b">
+        <token type="LiteralNumberBin"/>
+      </rule>
+      <rule pattern="-?(?:0|[1-9](?:_?[0-9])*)(?:\.[0-9](?:_?[0-9])*(?:[eE][+-]?[0-9](?:_?[0-9])*)?|[eE][+-]?[0-9](?:_?[0-9])*)">
+        <token type="LiteralNumberFloat"/>
+      </rule>
+      <rule pattern="-?(?:0|[1-9](?:_?[0-9])*)\b">
+        <token type="LiteralNumberInteger"/>
+      </rule>
+      <rule pattern="\b(format)(\s+)(url|email|ip|ipv4|ipv6|host|hostport|semver|date|rfc3339|uuid)\b">
+        <bygroups>
+          <token type="Keyword"/>
+          <token type="TextWhitespace"/>
+          <token type="NameBuiltin"/>
+        </bygroups>
+      </rule>
+      <rule pattern="\b(map|min|max|format)\b">
+        <token type="Keyword"/>
+      </rule>
+      <rule pattern="\b(string|bool|int|i8|i16|i32|i64|u8|u16|u32|u64|isize|usize|float|f32|f64|duration|size)\b">
+        <token type="KeywordType"/>
+      </rule>
+      <rule pattern="([A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)*)(\?)?(?=\s*[:={])">
+        <bygroups>
+          <token type="NameAttribute"/>
+          <token type="Operator"/>
+        </bygroups>
+      </rule>
+      <rule pattern="[A-Za-z_][A-Za-z0-9_]*">
+        <token type="Name"/>
+      </rule>
+      <rule pattern="[=:|?]">
+        <token type="Operator"/>
+      </rule>
+      <rule pattern="[{}[\],]">
+        <token type="Punctuation"/>
+      </rule>
+    </state>
+    <state name="triple_string">
+      <rule pattern="\\([&quot;\\nrt]|u\{[0-9A-Fa-f]{1,6}\})">
+        <token type="LiteralStringEscape"/>
+      </rule>
+      <rule pattern="&quot;&quot;&quot;">
+        <token type="LiteralStringDoc"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="[^\\&quot;]+">
+        <token type="LiteralStringDoc"/>
+      </rule>
+      <rule pattern="[\\&quot;]">
+        <token type="LiteralStringDoc"/>
+      </rule>
+    </state>
+    <state name="string">
+      <rule pattern="\\([&quot;\\nrt]|u\{[0-9A-Fa-f]{1,6}\})">
+        <token type="LiteralStringEscape"/>
+      </rule>
+      <rule pattern="&quot;">
+        <token type="LiteralStringDouble"/>
+        <pop depth="1"/>
+      </rule>
+      <rule pattern="[^\\&quot;]+">
+        <token type="LiteralStringDouble"/>
+      </rule>
+      <rule pattern="\\">
+        <token type="LiteralStringDouble"/>
+      </rule>
+    </state>
+  </rules>
+</lexer>

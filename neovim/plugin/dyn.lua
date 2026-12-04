@@ -1,1 +1,1 @@
-vim.filetype.add({ extension = { dyn = "dyn" } })
+vim.filetype.add({ extension = { dyn = "dyn", dcf = "dcf" } })

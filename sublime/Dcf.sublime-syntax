@@ -1,0 +1,81 @@
+%YAML 1.2
+---
+name: DCF
+file_extensions: [dcf]
+scope: source.dcf
+contexts:
+  main:
+    - match: '///'
+      scope: punctuation.definition.comment.dcf
+      push:
+        - meta_scope: comment.line.documentation.dcf
+        - match: $
+          pop: true
+    - match: '//@schema\b.*$'
+      scope: meta.preprocessor.dcf
+    - match: '//'
+      scope: punctuation.definition.comment.dcf
+      push:
+        - meta_scope: comment.line.double-slash.dcf
+        - match: $
+          pop: true
+    - match: '^\s*(type)\s+([A-Za-z_][A-Za-z0-9_]*)\s*(=)'
+      captures:
+        1: keyword.declaration.type.dcf
+        2: entity.name.type.dcf
+        3: keyword.operator.assignment.dcf
+    - match: '"""'
+      push: triple_string
+    - match: '"'
+      push: double_string
+    - match: '`[^`]*`'
+      scope: string.quoted.raw.dcf
+    - match: '\b(true|false)\b'
+      scope: constant.language.boolean.dcf
+    - match: '\b(?:0|[1-9](?:_?[0-9])*)(?:ns|us|ms|s|m|h|d|KiB|MiB|GiB|TiB|KB|MB|GB|TB|B)\b'
+      scope: constant.numeric.unit.dcf
+    - match: '-?0x[0-9A-Fa-f](?:_?[0-9A-Fa-f])*\b'
+      scope: constant.numeric.hex.dcf
+    - match: '-?0o[0-7](?:_?[0-7])*\b'
+      scope: constant.numeric.octal.dcf
+    - match: '-?0b[01](?:_?[01])*\b'
+      scope: constant.numeric.binary.dcf
+    - match: '-?(?:0|[1-9](?:_?[0-9])*)(?:\.[0-9](?:_?[0-9])*(?:[eE][+-]?[0-9](?:_?[0-9])*)?|[eE][+-]?[0-9](?:_?[0-9])*)'
+      scope: constant.numeric.float.dcf
+    - match: '-?(?:0|[1-9](?:_?[0-9])*)\b'
+      scope: constant.numeric.integer.dcf
+    - match: '\b(format)\s+(url|email|ip|ipv4|ipv6|host|hostport|semver|date|rfc3339|uuid)\b'
+      captures:
+        1: keyword.other.dcf
+        2: constant.language.format.dcf
+    - match: '\b(map|min|max|format)\b'
+      scope: keyword.other.dcf
+    - match: '\b(string|bool|int|i8|i16|i32|i64|u8|u16|u32|u64|isize|usize|float|f32|f64|duration|size)\b'
+      scope: support.type.primitive.dcf
+    - match: '([A-Za-z_][A-Za-z0-9_]*)(\?)?\s*(?=:)'
+      captures:
+        1: variable.other.property.dcf
+        2: keyword.operator.optional.dcf
+    - match: '([A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)*)\s*(?=[={])'
+      captures:
+        1: variable.other.property.dcf
+    - match: '[=:|]'
+      scope: keyword.operator.dcf
+    - match: '[{}]'
+      scope: punctuation.section.braces.dcf
+    - match: '[\[\]]'
+      scope: punctuation.section.brackets.dcf
+    - match: ','
+      scope: punctuation.separator.comma.dcf
+  triple_string:
+    - meta_scope: string.quoted.triple.dcf
+    - match: '\\(["\\nrt]|u\{[0-9A-Fa-f]{1,6}\})'
+      scope: constant.character.escape.dcf
+    - match: '"""'
+      pop: true
+  double_string:
+    - meta_scope: string.quoted.double.dcf
+    - match: '\\(["\\nrt]|u\{[0-9A-Fa-f]{1,6}\})'
+      scope: constant.character.escape.dcf
+    - match: '"'
+      pop: true
