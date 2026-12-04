@@ -44,13 +44,16 @@ contexts:
       scope: constant.numeric.float.dcf
     - match: '-?(?:0|[1-9](?:_?[0-9])*)\b'
       scope: constant.numeric.integer.dcf
+    - match: '\b(use|extend)(?=\s+(?!(?:[:?=]|\|))(?:"|`|[A-Za-z_/.]))'
+      captures:
+        1: keyword.control.import.dcf
     - match: '\b(format)\s+(url|email|ip|ipv4|ipv6|host|hostport|semver|date|rfc3339|uuid)\b'
       captures:
         1: keyword.other.dcf
         2: constant.language.format.dcf
     - match: '\b(map|min|max|format)\b'
       scope: keyword.other.dcf
-    - match: '\b(string|bool|int|i8|i16|i32|i64|u8|u16|u32|u64|isize|usize|float|f32|f64|duration|size)\b'
+    - match: '\b(string|bool|int|i8|i16|i32|i64|u8|u16|u32|u64|isize|usize|float|f32|f64|duration|size|any)\b'
       scope: support.type.primitive.dcf
     - match: '([A-Za-z_][A-Za-z0-9_]*)(\?)?\s*(?=:)'
       captures:

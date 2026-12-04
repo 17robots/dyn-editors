@@ -67,10 +67,13 @@
           <token type="NameBuiltin"/>
         </bygroups>
       </rule>
+      <rule pattern="\b(use|extend)\b">
+        <token type="KeywordNamespace"/>
+      </rule>
       <rule pattern="\b(map|min|max|format)\b">
         <token type="Keyword"/>
       </rule>
-      <rule pattern="\b(string|bool|int|i8|i16|i32|i64|u8|u16|u32|u64|isize|usize|float|f32|f64|duration|size)\b">
+      <rule pattern="\b(string|bool|int|i8|i16|i32|i64|u8|u16|u32|u64|isize|usize|float|f32|f64|duration|size|any)\b">
         <token type="KeywordType"/>
       </rule>
       <rule pattern="([A-Za-z_][A-Za-z0-9_]*(?:\.[A-Za-z_][A-Za-z0-9_]*)*)(\?)?(?=\s*[:={])">

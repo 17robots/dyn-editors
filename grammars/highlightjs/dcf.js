@@ -7,14 +7,14 @@ Category: config
 
 export default function dcf(hljs) {
   const KEYWORDS = {
-    keyword: ['type', 'map', 'min', 'max', 'format'],
+    keyword: ['type', 'use', 'extend', 'map', 'min', 'max', 'format'],
     literal: ['true', 'false'],
     type: [
       'string', 'bool', 'int',
       'i8', 'i16', 'i32', 'i64', 'isize',
       'u8', 'u16', 'u32', 'u64', 'usize',
       'float', 'f32', 'f64',
-      'duration', 'size',
+      'duration', 'size', 'any',
     ],
     built_in: [
       'url', 'email', 'ip', 'ipv4', 'ipv6',

@@ -20,9 +20,9 @@
         pattern: /(^\s*type\s+)[A-Za-z_][A-Za-z0-9_]*/m,
         lookbehind: true,
       },
-      /\b(?:string|bool|int|i8|i16|i32|i64|u8|u16|u32|u64|isize|usize|float|f32|f64|duration|size)\b/,
+      /\b(?:string|bool|int|i8|i16|i32|i64|u8|u16|u32|u64|isize|usize|float|f32|f64|duration|size|any)\b/,
     ],
-    'keyword': /\b(?:type|map|min|max|format)\b/,
+    'keyword': /\b(?:type|use|extend|map|min|max|format)\b/,
     'builtin': /\b(?:url|email|ip|ipv4|ipv6|host|hostport|semver|date|rfc3339|uuid)\b/,
     'boolean': /\b(?:true|false)\b/,
     'number': [

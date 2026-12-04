@@ -14,7 +14,7 @@ repository = "https://github.com/17robots/tree-sitter-dyn.git"
 rev = "b74da43443c719f13adc729d4f67524c4afc8117"
 [grammars.dcf]
 repository = "https://github.com/17robots/tree-sitter-dcf.git"
-rev = "9ba782798b17272b6bfc2d3fa2885d090d60a1e3"
+rev = "246c7d9988d4beac02d12a00625a98a3d4568282"
 [language_servers.dyn]
 name = "Dyn Language Server"
 languages = ["Dyn"]
