@@ -88,7 +88,7 @@ source = {{ git = "{dcf_grammar['repository']}", rev = "{dcf_grammar['revision']
 name: dyn
 description: Dyn compiler and language server (preview).
 homepage: https://github.com/{release['repository']}
-licenses: [proprietary]
+licenses: [MIT, Apache-2.0]
 languages: [Dyn]
 categories: [Compiler, LSP]
 source:
