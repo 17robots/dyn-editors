@@ -6,16 +6,16 @@ licenses: [MIT, Apache-2.0]
 languages: [Dyn]
 categories: [Compiler, LSP]
 source:
-  id: pkg:github/17robots/dyn@v0.1.0-preview.68
+  id: pkg:github/17robots/dyn@v0.1.0-preview.72
   asset:
     - target: linux_x64
-      file: dyn-0.1.0-preview.68-linux-x86_64-glibc2.39.tar.gz
+      file: dyn-0.1.0-preview.72-linux-x86_64-glibc2.39.tar.gz
       bin: dyn-sdk/bin/dyn
     - target: darwin_arm64
-      file: dyn-0.1.0-preview.68-macos-aarch64.tar.gz
+      file: dyn-0.1.0-preview.72-macos-aarch64.tar.gz
       bin: dyn-sdk/bin/dyn
     - target: win_x64
-      file: dyn-0.1.0-preview.68-windows-x86_64.zip
+      file: dyn-0.1.0-preview.72-windows-x86_64.zip
       bin: dyn-sdk/bin/dyn.exe
 bin:
   dyn: "{{source.asset.bin}}"

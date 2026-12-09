@@ -31,7 +31,7 @@ fn bump(c: *Counter) u64! {
 fn main() {
   arena := mem.arena_alloc(0)
   defer mem.arena_release(arena)
-  nums := array.make<f32x4>(arena)
+  nums := array.make_in<f32x4>(arena)
   _ = nums
   console.println("hello\n{}", true && !false)
 }
