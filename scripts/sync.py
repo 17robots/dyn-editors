@@ -15,7 +15,7 @@ def outputs():
     dcf_grammar = release['dcf_grammar']
     yield 'zed/extension.toml', f'''id = "dyn"
 name = "Dyn"
-version = "0.1.24"
+version = "0.1.25"
 schema_version = 1
 authors = ["Matthew Dray <mdray@duck.com>"]
 description = "Dyn and DCF language support"
