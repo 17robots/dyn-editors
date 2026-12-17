@@ -13,27 +13,32 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 
 DYN_SAMPLE = r'''#!/usr/bin/env dyn
-use "heap/container/array"
-use "heap/mem"
 use "std/console"
 
 /// Computes a greeting count.
 struct Counter {
   value: usize,
+  mem: region,
+  nums: [..]f32x4,
+  counts: map[str]i32,
 }
 
-fn bump(c: *Counter) u64! {
+fn bump(c: *Counter) u64! in region out {
   if c.value == 0 { fail }
   c.value += 1
+  in out {
+    _ = #alloc(i32)
+  }
   return #cast(u64, c.value)
 }
 
 fn main() {
-  arena := mem.arena_alloc(0)
-  defer mem.arena_release(arena)
-  nums := array.make_in<f32x4>(arena)
-  _ = nums
-  console.println("hello\n{}", true && !false)
+  region scratch {
+    nums: [..]f32x4
+    #push(&nums, f32x4{ x: 1.0, y: 2.0, z: 3.0, w: 4.0 })
+    defer _ = nums
+    console.println("hello\n{}", true && !false)
+  }
 }
 '''
 
@@ -102,8 +107,11 @@ if (!dyn || !dcf) throw new Error('Prism languages not registered');
 const dynSample = {json.dumps(DYN_SAMPLE)};
 const dcfSample = {json.dumps(DCF_SAMPLE)};
 if (!dyn.keyword.test(dynSample)) throw new Error('dyn keyword failed');
+if (!dyn.keyword.test('region scratch')) throw new Error('dyn region keyword failed');
 if (!dyn.builtin.test(dynSample)) throw new Error('dyn builtin failed');
+if (!dyn.builtin.test('#alloc(i32) #push(&xs, 1)')) throw new Error('dyn container builtins failed');
 if (!dyn['class-name'][1].test(dynSample)) throw new Error('dyn primitive type failed');
+if (!dyn['class-name'][1].test('map[str]i32')) throw new Error('dyn map type failed');
 if (!dcf.directive.pattern.test(dcfSample)) throw new Error('dcf directive failed');
 if (!dcf.keyword.test(dcfSample)) throw new Error('dcf keyword failed');
 if (!dcf.number[0].test(dcfSample)) throw new Error('dcf unit number failed');
@@ -135,7 +143,10 @@ try:
     dyn_tokens = list(mod.DynLexer().get_tokens(DYN_SAMPLE))
     dcf_tokens = list(mod.DcfLexer().get_tokens(DCF_SAMPLE))
     assert any(t[1] == 'defer' for t in dyn_tokens), 'DynLexer missed defer'
+    assert any(t[1] == 'region' for t in dyn_tokens), 'DynLexer missed region'
+    assert any(t[1] == 'map' for t in dyn_tokens), 'DynLexer missed map'
     assert any(t[1] == '#cast' for t in dyn_tokens), 'DynLexer missed #cast'
+    assert any(t[1] == '#push' for t in dyn_tokens), 'DynLexer missed #push'
     assert any(t[1] == '5s' for t in dcf_tokens), 'DcfLexer missed 5s'
     print(f'PASS Pygments lexers (live tokenization: {len(dyn_tokens)} dyn, {len(dcf_tokens)} dcf tokens)')
 except ImportError:

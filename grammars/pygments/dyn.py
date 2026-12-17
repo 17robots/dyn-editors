@@ -34,17 +34,17 @@ class DynLexer(RegexLexer):
     KEYWORDS = (
         'align', 'break', 'case', 'catch', 'const', 'continue', 'defer',
         'distinct', 'else', 'enum', 'errdefer', 'export', 'extern', 'fail',
-        'fn', 'for', 'if', 'in', 'nocopy', 'packed', 'pub', 'return',
+        'fn', 'for', 'if', 'in', 'nocopy', 'packed', 'pub', 'region', 'return',
         'struct', 'thread_local', 'try', 'type', 'union', 'use',
     )
 
     PRIMITIVE_TYPES = (
-        'any', 'bool',
-        'f16', 'f32', 'f64', 'f32x4', 'f32x8', 'f64x2', 'f64x4',
+        'any', 'bool', 'cstr',
+        'f16', 'f32', 'f64', 'f32x2', 'f32x3', 'f32x4', 'f32x8', 'f64x2', 'f64x3', 'f64x4',
         'i8', 'i16', 'i32', 'i64', 'i128', 'isize',
-        'i8x16', 'i16x8', 'i32x4', 'i32x8', 'i64x2',
+        'i8x16', 'i16x8', 'i32x2', 'i32x3', 'i32x4', 'i32x8', 'i64x2',
         'u8', 'u16', 'u32', 'u64', 'u128', 'usize',
-        'u8x16', 'u16x8', 'u32x4', 'u32x8', 'u64x2',
+        'u8x4', 'u8x16', 'u16x8', 'u32x2', 'u32x3', 'u32x4', 'u32x8', 'u64x2',
         'rawptr', 'str',
     )
 
@@ -63,6 +63,7 @@ class DynLexer(RegexLexer):
             (words(KEYWORDS, prefix=r'\b', suffix=r'\b'), Keyword),
             (words(('true', 'false', 'nil'), prefix=r'\b', suffix=r'\b'), Keyword.Constant),
             (words(PRIMITIVE_TYPES, prefix=r'\b', suffix=r'\b'), Keyword.Type),
+            (r'\bmap(?=\[)', Keyword.Type),
             (r'#[A-Za-z_][A-Za-z0-9_]*', Name.Builtin),
             (r'\b0[xX][0-9a-fA-F_]+\b', Number.Hex),
             (r'\b0[bB][01_]+\b', Number.Bin),

@@ -2,7 +2,7 @@
 
 One home for editor adapters, using the compiler's `dyn lsp` and the pinned
 [Tree-sitter grammar](https://github.com/17robots/tree-sitter-dyn). Compiler and
-grammar sources remain in their own repositories. Preview packages are available from [GitHub Releases](https://github.com/17robots/dyn-editors/releases/tag/v0.1.25).
+grammar sources remain in their own repositories. Preview packages are available from [GitHub Releases](https://github.com/17robots/dyn-editors/releases/tag/v0.1.26).
 Editor marketplace listings require separate approval/publication; use the methods below meanwhile.
 
 ## Install the compiler
@@ -24,7 +24,7 @@ use their opened workspace. You do not need to add a project manifest for LSP.
 
 | Editor | Installation | Executable override |
 | --- | --- | --- |
-| VS Code / compatible forks | Download `dyn-0.1.25.vsix` from Releases, then **Extensions: Install from VSIX** | `dyn.server.path`, `dyn.server.args` |
+| VS Code / compatible forks | Download `dyn-0.1.26.vsix` from Releases, then **Extensions: Install from VSIX** | `dyn.server.path`, `dyn.server.args` |
 | Zed | **zed: install dev extension**, select `zed/`; requires Rust and `wasm32-wasip2` | `lsp.dyn.binary.path`, `lsp.dyn.binary.arguments` |
 | Helix | Merge `helix/languages.toml` into your config; copy `helix/runtime/queries/dyn` into your runtime queries; run `hx --grammar fetch` and `hx --grammar build` | `[language-server.dyn] command`, `args` |
 | Neovim 0.11+ | Add `neovim/` to runtimepath and call `require('dyn').setup()` | `setup({cmd = {'/path/to/dyn', 'lsp'}})` |
@@ -79,7 +79,7 @@ Mason installs the SDK, not the Neovim configuration. Configure the public regis
 ```lua
 require('mason').setup({
   registries = {
-    'github:17robots/dyn-editors@v0.1.25',
+    'github:17robots/dyn-editors@v0.1.26',
     'github:mason-org/mason-registry',
   },
 })
@@ -123,7 +123,7 @@ storage use the debugger's normal member display.
 revision. Generated files carry a comment. Update them locally with:
 
 ```sh
-python scripts/update-release.py 0.1.0-preview.72
+python scripts/update-release.py 0.1.0-preview.78
 python scripts/sync.py --check
 python tests/lsp.py
 python scripts/package.py
@@ -165,11 +165,14 @@ matching syntax. Existing applications should follow the
 [preview 16 migration guide](https://github.com/17robots/dyn/releases/download/v0.1.0-preview.16/dyn-0.1.0-preview.16-migration.md)
 before upgrading; restart `dyn lsp` after switching SDKs.
 
-SDK pins select **0.1.0-preview.72**. Preview 71 made integer overflow panic
-and gave containers their own memory; code written for preview 70 or older
-needs the [preview 71 migration](https://github.com/17robots/dyn/blob/v0.1.0-preview.71/docs/migrations/0.1.0-preview.71.md)
+SDK pins select **0.1.0-preview.78** and `tree-sitter-dyn` `b7f2feb1`. Previews
+74–78 added first-class `str` and `cstr`, inferred struct literals, native lexical
+`region` / `in region` memory management, built-in `[..]T` dynamic slices and
+`map[K]V` maps, explicit iterators, and unblessed stdlib/region primitives (`#tie`,
+`#try_alloc`, `#race_sync`, `#no_race_check`). Code written for preview 70 or older
+also needs the [preview 71 migration](https://github.com/17robots/dyn/blob/v0.1.0-preview.78/docs/migrations/0.1.0-preview.71.md)
 (`dyn fix` rewrites the mechanical renames). Preview 36 standardized the language
 before its freeze; code written for preview 35 or older needs the
-[standardization migration](https://github.com/17robots/dyn/blob/v0.1.0-preview.72/docs/migrations/standard-20261113.md)
-(`tools/migrate-standard.py`). See the [changelog](https://github.com/17robots/dyn/blob/v0.1.0-preview.72/CHANGELOG.md)
+[standardization migration](https://github.com/17robots/dyn/blob/v0.1.0-preview.78/docs/migrations/standard-20261113.md)
+(`tools/migrate-standard.py`). See the [changelog](https://github.com/17robots/dyn/blob/v0.1.0-preview.78/CHANGELOG.md)
 for each preview. Upgrade the whole SDK and restart `dyn lsp` after switching versions.
