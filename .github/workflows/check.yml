@@ -1,12 +1,19 @@
 name: Editor integrations
 on:
   push:
-    branches: ['**']
+    branches: [main]
+    paths-ignore:
+      - '**.md'
   pull_request:
+    paths-ignore:
+      - '**.md'
   workflow_dispatch:
   workflow_call:
 permissions:
   contents: read
+concurrency:
+  group: dyn-editors-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_call' }}
 env:
   MISE_CONFIG_FILE: ${{ github.workspace }}/shared/mise.toml
 jobs:
@@ -93,3 +100,4 @@ jobs:
         with:
           name: dyn-editors
           path: dist/
+          retention-days: 3

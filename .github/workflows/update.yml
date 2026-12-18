@@ -27,3 +27,4 @@ jobs:
         with:
           name: dyn-sdk-update
           path: dyn-sdk-update.patch
+          retention-days: 3
