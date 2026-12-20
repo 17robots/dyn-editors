@@ -25,8 +25,11 @@ assets = {asset['name']:asset for asset in remote['assets']}
 for platform, asset in release['platforms'].items():
     name = asset['asset'].replace(release['version'],version)
     entry = assets[name]
+    download_url = entry['browser_download_url']
+    if not isinstance(download_url, str) or not download_url.startswith('https://'):
+        raise SystemExit(f'{name}: download URL must use https://: {download_url!r}')
     digest = hashlib.sha256()
-    with urllib.request.urlopen(entry['browser_download_url'],timeout=60) as response:
+    with urllib.request.urlopen(download_url,timeout=60) as response:
         while chunk := response.read(1024*1024):
             digest.update(chunk)
     expected = entry.get('digest')

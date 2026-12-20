@@ -15,8 +15,12 @@ DIST.mkdir(exist_ok=True)
 subprocess.run([sys.executable,str(ROOT/'scripts/sync.py'),'--check'],check=True)
 subprocess.run(['npm','ci','--ignore-scripts'],cwd=ROOT/'vscode',check=True)
 subprocess.run(['npm','run','package'],cwd=ROOT/'vscode',check=True)
-for path in (ROOT/'vscode').glob('*.vsix'):
-    shutil.copy2(path,DIST/path.name)
+vscode_pkg = json.loads((ROOT/'vscode/package.json').read_text())
+vsix_name = f"{vscode_pkg['name']}-{vscode_pkg['version']}.vsix"
+vsix_path = ROOT/'vscode'/vsix_name
+if not vsix_path.is_file():
+    raise SystemExit(f'Expected VSIX not found: {vsix_path}')
+shutil.copy2(vsix_path,DIST/vsix_name)
 subprocess.run(['cargo','build','--manifest-path',str(ROOT/'zed/Cargo.toml'),'--target','wasm32-wasip2','--release','--locked'],check=True)
 with zipfile.ZipFile(DIST/'Dyn.sublime-package','w',zipfile.ZIP_DEFLATED) as archive:
     for path in sorted((ROOT/'sublime').iterdir()):
