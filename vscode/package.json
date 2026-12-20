@@ -2,7 +2,7 @@
   "name": "dyn",
   "displayName": "Dyn",
   "description": "Dyn language support using the Dyn SDK.",
-  "version": "0.1.27",
+  "version": "0.1.28",
   "publisher": "17robots",
   "license": "MIT",
   "engines": {
@@ -13,8 +13,7 @@
   ],
   "main": "./extension.js",
   "activationEvents": [
-    "onLanguage:dyn",
-    "onLanguage:dcf"
+    "onLanguage:dyn"
   ],
   "capabilities": {
     "untrustedWorkspaces": {
@@ -70,7 +69,7 @@
         "dyn.server.path": {
           "type": "string",
           "default": "dyn",
-          "scope": "machine-overridable",
+          "scope": "machine",
           "description": "Dyn SDK executable. Keep the full SDK installed."
         },
         "dyn.server.args": {
@@ -81,7 +80,7 @@
           "default": [
             "lsp"
           ],
-          "scope": "machine-overridable",
+          "scope": "machine",
           "description": "Arguments for the language server."
         }
       }
