@@ -11,7 +11,7 @@ kind = "Rust"
 version = "0.7.0"
 [grammars.dyn]
 repository = "https://github.com/17robots/tree-sitter-dyn.git"
-rev = "b7f2feb1c1522edbc027feb4f0e002682f596cd9"
+rev = "fd91e8027f75aae6f606f447690c8c22886f1de4"
 [grammars.dcf]
 repository = "https://github.com/17robots/tree-sitter-dcf.git"
 rev = "246c7d9988d4beac02d12a00625a98a3d4568282"
