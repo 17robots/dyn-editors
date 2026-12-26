@@ -15,7 +15,6 @@ export default function dyn(hljs) {
       'const',
       'continue',
       'defer',
-      'distinct',
       'else',
       'enum',
       'errdefer',
@@ -47,13 +46,13 @@ export default function dyn(hljs) {
       'any',
       'bool',
       'cstr',
-      'f16', 'f32', 'f64',
-      'f32x2', 'f32x3', 'f32x4', 'f32x8', 'f64x2', 'f64x3', 'f64x4',
+      'f32', 'f64',
+      'f32x4', 'f64x2',
       'i8', 'i16', 'i32', 'i64', 'i128', 'isize',
-      'i8x16', 'i16x8', 'i32x2', 'i32x3', 'i32x4', 'i32x8', 'i64x2',
+      'i8x16', 'i16x8', 'i32x4', 'i64x2',
       'map',
       'u8', 'u16', 'u32', 'u64', 'u128', 'usize',
-      'u8x4', 'u8x16', 'u16x8', 'u32x2', 'u32x3', 'u32x4', 'u32x8', 'u64x2',
+      'u8x16', 'u16x8', 'u32x4', 'u64x2',
       'rawptr', 'str',
     ],
   };
@@ -75,6 +74,11 @@ export default function dyn(hljs) {
       { match: /\b0[oO][0-7][0-7_]*\b/ },
       { match: /\b[0-9][0-9_]*(?:\.[0-9_]+)?(?:[eE][+-]?[0-9_]+)?\b/ },
     ],
+  };
+
+  const COMPTIME_CONTROL = {
+    scope: 'keyword',
+    match: /#(?:if|for|case)\b/,
   };
 
   const BUILTIN = {
@@ -136,6 +140,7 @@ export default function dyn(hljs) {
       },
       FUNCTION_DECL,
       TYPE_DECL,
+      COMPTIME_CONTROL,
       BUILTIN,
       NUMBERS,
       ENUM_VARIANT,

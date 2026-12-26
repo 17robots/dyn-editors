@@ -15,7 +15,7 @@ def outputs():
     dcf_grammar = release['dcf_grammar']
     yield 'zed/extension.toml', f'''id = "dyn"
 name = "Dyn"
-version = "0.1.29"
+version = "0.1.30"
 schema_version = 1
 authors = ["Matthew Dray <mdray@duck.com>"]
 description = "Dyn and DCF language support"
@@ -53,7 +53,7 @@ file-types = ["dyn"]
 roots = ["dyn.dcf", "dyn.project", ".git", ".jj"]
 comment-tokens = "//"
 block-comment-tokens = {{ start = "/*", end = "*/" }}
-indent = {{ tab-width = 4, unit = "    " }}
+indent = {{ tab-width = 2, unit = "  " }}
 language-servers = ["dyn"]
 
 [language.debugger]
