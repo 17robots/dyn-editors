@@ -39,7 +39,7 @@ language-servers = ["dcf"]
 
 [[grammar]]
 name = "dyn"
-source = { git = "https://github.com/17robots/tree-sitter-dyn.git", rev = "7688fbe6768bcdda894e2c1607740ec28741abe1" }
+source = { git = "https://github.com/17robots/tree-sitter-dyn.git", rev = "3ae5bc805bffe68d48e4169c50a0ce91cf2871af" }
 
 [[grammar]]
 name = "dcf"

@@ -2,7 +2,7 @@
 
 One home for editor adapters, using the compiler's `dyn lsp` and the pinned
 [Tree-sitter grammar](https://github.com/17robots/tree-sitter-dyn). Compiler and
-grammar sources remain in their own repositories. Preview packages are available from [GitHub Releases](https://github.com/17robots/dyn-editors/releases/tag/v0.1.30).
+grammar sources remain in their own repositories. Preview packages are available from [GitHub Releases](https://github.com/17robots/dyn-editors/releases/tag/v0.1.31).
 Editor marketplace listings require separate approval/publication; use the methods below meanwhile.
 
 ## Install the compiler
@@ -16,15 +16,15 @@ Manual SDK downloads are on [Dyn releases](https://github.com/17robots/dyn/relea
 Do not configure two competing Dyn installations in the same editor.
 
 All adapters recognize `.dyn` and start `dyn lsp`. Open the project directory as
-an editor workspace. Helix and Neovim discover roots with `dyn.project`, `.git`,
-or `.jj`; no marker is required for a standalone file. VS Code, Zed and Sublime
+an editor workspace. Helix and Neovim discover roots with `dyn.dcf`, `dyn.project`,
+`.git`, or `.jj`; no marker is required for a standalone file. VS Code, Zed and Sublime
 use their opened workspace. You do not need to add a project manifest for LSP.
 
 ## Editors
 
 | Editor | Installation | Executable override |
 | --- | --- | --- |
-| VS Code / compatible forks | Download `dyn-0.1.30.vsix` from Releases, then **Extensions: Install from VSIX** | `dyn.server.path`, `dyn.server.args` |
+| VS Code / compatible forks | Download `dyn-0.1.31.vsix` from Releases, then **Extensions: Install from VSIX** | `dyn.server.path`, `dyn.server.args` |
 | Zed | **zed: install dev extension**, select `zed/`; requires Rust and `wasm32-wasip2` | `lsp.dyn.binary.path`, `lsp.dyn.binary.arguments` |
 | Helix | Merge `helix/languages.toml` into your config; copy `helix/runtime/queries/dyn` into your runtime queries; run `hx --grammar fetch` and `hx --grammar build` | `[language-server.dyn] command`, `args` |
 | Neovim 0.11+ | Add `neovim/` to runtimepath and call `require('dyn').setup()` | `setup({cmd = {'/path/to/dyn', 'lsp'}})` |
@@ -79,7 +79,7 @@ Mason installs the SDK, not the Neovim configuration. Configure the public regis
 ```lua
 require('mason').setup({
   registries = {
-    'github:17robots/dyn-editors@v0.1.30',
+    'github:17robots/dyn-editors@v0.1.31',
     'github:mason-org/mason-registry',
   },
 })
@@ -123,7 +123,7 @@ storage use the debugger's normal member display.
 revision. Generated files carry a comment. Update them locally with:
 
 ```sh
-python scripts/update-release.py 0.1.0-preview.92
+python scripts/update-release.py 0.1.0-preview.96
 python scripts/sync.py --check
 python tests/lsp.py
 python scripts/package.py
@@ -157,17 +157,11 @@ copyright Matthew Dray. Dependencies retain their own licenses. The Dyn compiler
 and SDK remain covered by their separate preview license; the Mason package
 describes that compiler license, not the license of this repository.
 
-## Allocator syntax (SDK preview 16 and newer)
+## SDK pins
 
-The pinned SDK supports `Allocator`, typed allocation builtins, explicit
-`_or_panic` forms, and constant array extents. The grammar and highlighting use the
-matching syntax. Existing applications should follow the
-[preview 16 migration guide](https://github.com/17robots/dyn/releases/download/v0.1.0-preview.16/dyn-0.1.0-preview.16-migration.md)
-before upgrading; restart `dyn lsp` after switching SDKs.
-
-SDK pins select **0.1.0-preview.92** and `tree-sitter-dyn` `7688fbe6`. Preview 92
-introduces safe-by-default `#raw` file opt-in, inline non-capturing function literals,
-compile-time `#if`/`#for`/`#case` & CTFE, and unified `core/`/`std/` SDK support. See the
-[preview 92 migration guide](https://github.com/17robots/dyn/blob/v0.1.0-preview.92/docs/migrations/0.1.0-preview.92.md)
-and [changelog](https://github.com/17robots/dyn/blob/v0.1.0-preview.92/CHANGELOG.md)
+SDK pins select **0.1.0-preview.96** and `tree-sitter-dyn` `3ae5bc80`. Preview 96
+adds `#type`, `#field`, and `#variant` comptime reflection builtins (removing legacy
+`.(f)`/`.(v)`), flat `TypeInfo`/`TypeKind` extensions, zero-copy `nocopy` `any`
+boxing, and `[..]T`/`map[K]V` formatting. See the
+[changelog](https://github.com/17robots/dyn/blob/v0.1.0-preview.96/CHANGELOG.md)
 for each preview. Upgrade the whole SDK and restart `dyn lsp` after switching versions.
