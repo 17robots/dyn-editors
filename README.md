@@ -2,7 +2,7 @@
 
 One home for editor adapters, using the compiler's `dyn lsp` and the pinned
 [Tree-sitter grammar](https://github.com/17robots/tree-sitter-dyn). Compiler and
-grammar sources remain in their own repositories. Preview packages are available from [GitHub Releases](https://github.com/17robots/dyn-editors/releases/tag/v0.1.32).
+grammar sources remain in their own repositories. Preview packages are available from [GitHub Releases](https://github.com/17robots/dyn-editors/releases/tag/v0.1.33).
 Editor marketplace listings require separate approval/publication; use the methods below meanwhile.
 
 ## Install the compiler
@@ -24,7 +24,7 @@ use their opened workspace. You do not need to add a project manifest for LSP.
 
 | Editor | Installation | Executable override |
 | --- | --- | --- |
-| VS Code / compatible forks | Download `dyn-0.1.32.vsix` from Releases, then **Extensions: Install from VSIX** | `dyn.server.path`, `dyn.server.args` |
+| VS Code / compatible forks | Download `dyn-0.1.33.vsix` from Releases, then **Extensions: Install from VSIX** | `dyn.server.path`, `dyn.server.args` |
 | Zed | **zed: install dev extension**, select `zed/`; requires Rust and `wasm32-wasip2` | `lsp.dyn.binary.path`, `lsp.dyn.binary.arguments` |
 | Helix | Merge `helix/languages.toml` into your config; copy `helix/runtime/queries/dyn` into your runtime queries; run `hx --grammar fetch` and `hx --grammar build` | `[language-server.dyn] command`, `args` |
 | Neovim 0.11+ | Add `neovim/` to runtimepath and call `require('dyn').setup()` | `setup({cmd = {'/path/to/dyn', 'lsp'}})` |
@@ -79,7 +79,7 @@ Mason installs the SDK, not the Neovim configuration. Configure the public regis
 ```lua
 require('mason').setup({
   registries = {
-    'github:17robots/dyn-editors@v0.1.32',
+    'github:17robots/dyn-editors@v0.1.33',
     'github:mason-org/mason-registry',
   },
 })
@@ -123,7 +123,7 @@ storage use the debugger's normal member display.
 revision. Generated files carry a comment. Update them locally with:
 
 ```sh
-python scripts/update-release.py 0.1.0-preview.98
+python scripts/update-release.py 0.1.0-preview.100
 python scripts/sync.py --check
 python tests/lsp.py
 python scripts/package.py
@@ -159,9 +159,9 @@ describes that compiler license, not the license of this repository.
 
 ## SDK pins
 
-SDK pins select **0.1.0-preview.98** and `tree-sitter-dyn` `3ae5bc80`. Preview 98
+SDK pins select **0.1.0-preview.100** and `tree-sitter-dyn` `3ae5bc80`. Preview 100
 fixes a `dyn fix` regression on inferred struct literals with omitted nested
 default fields, building on preview 97's `dyn fix --vet` and preview 96's
 `#type`, `#field`, and `#variant` comptime reflection builtins. See the
-[changelog](https://github.com/17robots/dyn/blob/v0.1.0-preview.98/CHANGELOG.md)
+[changelog](https://github.com/17robots/dyn/blob/v0.1.0-preview.100/CHANGELOG.md)
 for each preview. Upgrade the whole SDK and restart `dyn lsp` after switching versions.
