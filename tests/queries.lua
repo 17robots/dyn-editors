@@ -12,7 +12,7 @@ enum Err { Missing([]const u8), Timeout(i32) }
 fn sample<T>(items: []T) usize!Err {
   backing: [Count * 2]u8
   if items.len == 0 { fail .Missing("empty") }
-  return #sizeof(T) + #alignof(T)
+  return #typeof(T).size + #typeof(T).alignment
 }
 export fn entry "dyn_probe_entry"(base: usize) u32 {
   lanes: f32x4
@@ -35,7 +35,7 @@ for _, file in ipairs({ 'helix/runtime/queries/dyn/highlights.scm', 'zed/languag
   assert(captured['export'] == 'keyword', file .. ': export keyword highlight')
   assert(captured['entry'] == 'function', file .. ': export fn name highlight')
   assert(captured['f32x4'] == 'type.builtin', file .. ': vector type highlight')
-  for _, name in ipairs({ '#sizeof', '#alignof', '#asm', '#volatile_load' }) do
+  for _, name in ipairs({ '#typeof', '#asm', '#volatile_load' }) do
     assert(captured[name] == 'function.builtin', file .. ': ' .. name .. ' highlight')
   end
   print('PASS builtin captures: ' .. file)
@@ -46,14 +46,14 @@ struct Doc {
   xs: [..]i32,
   counts: map[str]i32,
 }
-fn work() str in region out {
+fn work() []u8 in region out {
   region scratch(from: &out) {
     p := #alloc(i32)
     xs: [..]i32
     #push(&xs, 1)
     _ = p
   }
-  in out { return #clone("hi") }
+  in out { return #alloc_many(u8, 4) }
 }
 ]]
 local rparser = vim.treesitter.get_string_parser(region_source, 'dyn')
@@ -70,7 +70,7 @@ for _, file in ipairs({ 'helix/runtime/queries/dyn/highlights.scm', 'zed/languag
   assert(caps['region'] and caps['region']['type.builtin'], file .. ': region type highlight')
   assert(caps['region'] and caps['region']['keyword'], file .. ': region keyword highlight')
   assert(caps['map'] and caps['map']['type.builtin'], file .. ': map type highlight')
-  for _, name in ipairs({ '#alloc', '#push', '#clone' }) do
+  for _, name in ipairs({ '#alloc', '#push', '#alloc_many' }) do
     assert(caps[name] and caps[name]['function.builtin'], file .. ': ' .. name .. ' highlight')
   end
   print('PASS region/container captures: ' .. file)
