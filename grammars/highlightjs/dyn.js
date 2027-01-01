@@ -36,6 +36,7 @@ export default function dyn(hljs) {
       'type',
       'union',
       'use',
+      'yield',
     ],
     literal: [
       'true',

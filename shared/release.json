@@ -1,9 +1,9 @@
 {
-  "version": "0.1.0-preview.100",
+  "version": "0.1.0-preview.102",
   "repository": "17robots/dyn",
   "grammar": {
     "repository": "https://github.com/17robots/tree-sitter-dyn.git",
-    "revision": "3ae5bc805bffe68d48e4169c50a0ce91cf2871af",
+    "revision": "613bdc2609190dd1b0b5c9ccea6ffe91b0163671",
     "generator": "0.25.8"
   },
   "dcf_grammar": {
@@ -13,20 +13,20 @@
   },
   "platforms": {
     "linux-x64": {
-      "asset": "dyn-0.1.0-preview.100-linux-x86_64-glibc2.39.tar.gz",
-      "sha256": "da40b3a458d5f3ecdd389bf4526ae29be451b05513c33801d4312e2aeb1c983b",
+      "asset": "dyn-0.1.0-preview.102-linux-x86_64-glibc2.39.tar.gz",
+      "sha256": "cadc697f68adbc14da57cc2129d0809ee9df86b45069c6b0cc36616865887f8e",
       "directory": "dyn-sdk",
       "binary": "bin/dyn"
     },
     "macos-arm64": {
-      "asset": "dyn-0.1.0-preview.100-macos-aarch64.tar.gz",
-      "sha256": "b34670929693e4f7cb9486d4b9729a05287d7877d5cd13b8052488915b01628e",
+      "asset": "dyn-0.1.0-preview.102-macos-aarch64.tar.gz",
+      "sha256": "d28a2ab2fe91ba92ff296c9f6dffae98a4b2e749c22f4254029d82a18327907f",
       "directory": "dyn-sdk",
       "binary": "bin/dyn"
     },
     "windows-x64": {
-      "asset": "dyn-0.1.0-preview.100-windows-x86_64.zip",
-      "sha256": "ff55c8a327207fa0d8a23eab0fe43972b16845bcc95950c2ed832667c54d6c63",
+      "asset": "dyn-0.1.0-preview.102-windows-x86_64.zip",
+      "sha256": "3c370042afbe5d35c4aa70a824d870c32deb76c0203771f46188d41aacbc530f",
       "directory": "dyn-sdk",
       "binary": "bin/dyn.exe"
     }

@@ -15,7 +15,7 @@
       { pattern: /"(?:\\(?:[nrt0\\"']|x[0-9A-Fa-f]{2}|u\{[0-9A-Fa-f]{1,6}\})|[^"\\\r\n])*"/, greedy: true },
       { pattern: /'(?:\\(?:[nrt0\\"']|x[0-9A-Fa-f]{2}|u\{[0-9A-Fa-f]{1,6}\})|[^'\\\r\n])+'/, greedy: true, alias: 'char' },
     ],
-    'keyword': /#(?:if|for|case)\b|\b(?:align|break|case|catch|const|continue|defer|else|enum|errdefer|export|extern|fail|fn|for|if|in|nocopy|packed|pub|region|return|struct|thread_local|try|type|union|use)\b/,
+    'keyword': /#(?:if|for|case)\b|\b(?:align|break|case|catch|const|continue|defer|else|enum|errdefer|export|extern|fail|fn|for|if|in|nocopy|packed|pub|region|return|struct|thread_local|try|type|union|use|yield)\b/,
     'builtin': /#[A-Za-z_][A-Za-z0-9_]*/,
     'class-name': [
       {

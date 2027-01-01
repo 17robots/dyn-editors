@@ -47,7 +47,7 @@
           <token type="NameClass"/>
         </bygroups>
       </rule>
-      <rule pattern="(#(?:if|for|case)|\b(align|break|case|catch|const|continue|defer|else|enum|errdefer|export|extern|fail|fn|for|if|in|nocopy|packed|pub|region|return|struct|thread_local|try|type|union|use))\b">
+      <rule pattern="(#(?:if|for|case)|\b(align|break|case|catch|const|continue|defer|else|enum|errdefer|export|extern|fail|fn|for|if|in|nocopy|packed|pub|region|return|struct|thread_local|try|type|union|use|yield))\b">
         <token type="Keyword"/>
       </rule>
       <rule pattern="\b(true|false|nil)\b">

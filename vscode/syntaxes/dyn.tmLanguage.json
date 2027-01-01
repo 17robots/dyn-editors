@@ -63,7 +63,7 @@
     },
     {
       "name": "keyword.control.dyn",
-      "match": "(?:#(?:if|for|case)|\\b(?:fn|pub|const|type|struct|union|enum|packed|nocopy|align|thread_local|export|extern|use|defer|errdefer|if|else|for|in|region|case|break|continue|return|try|catch|fail))\\b"
+      "match": "(?:#(?:if|for|case)|\\b(?:fn|pub|const|type|struct|union|enum|packed|nocopy|align|thread_local|export|extern|use|defer|errdefer|if|else|for|in|region|case|break|continue|return|yield|try|catch|fail))\\b"
     },
     {
       "name": "support.function.builtin.dyn",

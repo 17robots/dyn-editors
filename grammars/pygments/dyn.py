@@ -35,7 +35,7 @@ class DynLexer(RegexLexer):
         'align', 'break', 'case', 'catch', 'const', 'continue', 'defer',
         'else', 'enum', 'errdefer', 'export', 'extern', 'fail',
         'fn', 'for', 'if', 'in', 'nocopy', 'packed', 'pub', 'region', 'return',
-        'struct', 'thread_local', 'try', 'type', 'union', 'use',
+        'struct', 'thread_local', 'try', 'type', 'union', 'use', 'yield',
     )
 
     PRIMITIVE_TYPES = (
